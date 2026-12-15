@@ -31,7 +31,7 @@ PREFILL_URL=""
 DECODE_URL=""
 ROUTER_PORT="34001"
 WARMUP_REQUESTS=1
-DATASET="random"
+DATASET="random-ids"
 CLI_WORKSPACE_PATH=""
 CLI_MODEL_PATH=""
 
@@ -52,7 +52,7 @@ Options:
   --input-len N              Input length in tokens (default: 8192)
   --output-len N             Output length in tokens (default: 512)
   --warmup-requests N        Number of warmup requests (default: 1)
-  --dataset NAME             Dataset name (default: random)
+  --dataset NAME             Dataset name (default: random-ids)
   -h, --help                 Show this help message
 
 Examples:
