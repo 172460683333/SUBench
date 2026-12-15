@@ -79,7 +79,7 @@ Serving workloads use the `random-ids` input generator by default. Any configure
 
 ## Local outputs
 
-Profiling is disabled by default. Enabling profiling or running external frameworks can generate machine metadata in local logs and captures. Generated artifacts and local configuration are ignored by Git; inspect them before sharing them separately. The source repository does not include a dataset or data-download script.
+Persistent serving profiler exports are disabled in the configuration template; benchmarks may use in-memory or temporary profiling. Enabling profiling or running external frameworks can generate machine metadata in local logs and captures. Generated artifacts and local configuration are ignored by Git; inspect them before sharing them separately. The source repository does not include a dataset or data-download script.
 
 ## License
 
