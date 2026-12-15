@@ -25,7 +25,7 @@ Edit the ignored `config.local.yaml` before execution:
 - Set `image` to an upstream `lmsysorg/sglang` image with an explicit compatible tag.
 - Set `gpus_per_node` to the number of logical devices to use. `gpu_ids` accepts `all` or logical device indices.
 - Fill `ip_list` with your own node endpoints for distributed execution. Discovery defaults to configuration only.
-- Set local workspace and model paths. Provide network-interface and communication options only if required by your deployment.
+- Set local workspace and model paths. Serving setup requires a non-empty `model_path`; relative paths are resolved from the project directory. Provide network-interface and communication options only if required by your deployment.
 
 The template contains no recorded machine identity or deployment topology. Do not commit your completed configuration, environment files, measurements, or traces.
 
@@ -66,12 +66,12 @@ bash subench.sh execute deepep --local --config config.local.yaml \
 
 ### Serving
 
-Define `NODE_COUNT` and `SERVER_COMMAND` for your deployment. The server command must use the operator's model and parallelism settings.
+Define `NODE_COUNT`, `SERVER_COMMAND`, and `SERVER_URL` for your deployment. The server command must use the operator's model and parallelism settings.
 
 ```bash
 bash subench.sh setup --config config.local.yaml --cur-node "$NODE_COUNT"
 bash subench.sh serve --config config.local.yaml --command "$SERVER_COMMAND"
-bash subench.sh bench --config config.local.yaml --bs 1 --input-len 1024
+bash subench.sh bench --config config.local.yaml --base-url "$SERVER_URL" --bs 1 --input-len 1024
 bash subench.sh cleanup --config config.local.yaml
 ```
 

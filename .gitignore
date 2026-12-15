@@ -7,13 +7,13 @@ config.local.yaml
 *.key
 # Generated artifacts and measurements
 /data/
-/log/
-/logs/
-/result/
-/results/
-/tmp/
-/traces/
-/profiles/
+log/
+logs/
+result/
+results/
+tmp/
+traces/
+profiles/
 *.csv
 *.jsonl
 *.log
@@ -40,3 +40,11 @@ __pycache__/
 *.trace.json
 *.trace.json.gz
 *.qdstrm
+*.json
+*.json.gz
+*.ncu-rep
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.npz
