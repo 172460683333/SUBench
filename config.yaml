@@ -1,0 +1,87 @@
+# Copy this file to config.local.yaml and fill in your own deployment settings.
+# Required: an upstream lmsysorg/sglang image with a compatible tag, model path,
+# and a positive gpus_per_node value. No deployment identity is shipped.
+gpus_per_node: null
+ip_list: []
+node_discovery:
+  method: config
+  hosts_pattern: null
+image: ''
+workspace_path: .
+model_path: ''
+model_name: ''
+log_path: ./log
+result_path: ./result
+profiler_path: ./result/traces
+nccl_env: {}
+disaggregation:
+  ib_device: ''
+  pd_env: {}
+  dependencies:
+  - uv
+  - mooncake-transfer-engine
+sglang_defaults:
+  mem_fraction_static: 0.8
+  page_size: 32
+  watchdog_timeout: 600
+  chunked_prefill_base_size: 16384
+  load_format: auto
+  trust_remote_code: false
+  tool_call_parser: null
+  disable_radix_cache: false
+  disable_shared_experts_fusion: false
+  ep_num_redundant_experts: 0
+  deepep_mode: auto
+  decode_log_interval: 40
+profiler_config:
+  enable_nsys: false
+  enable_torch_profiler: false
+  nsys_output_path: ./result/nsys_traces
+  torch_profiler_output_path: ./result/traces
+  nsys_settings:
+    capture_range: cudaProfilerApi
+    capture_range_end: stop
+    export_format: none
+    force_overwrite: true
+benchmark:
+  server:
+    base_url: ''
+    backend: sglang
+  test_params:
+    dataset: random-ids
+    output_len: 512
+    warmup_requests: 0
+  test_matrix:
+    batch_sizes: auto
+    input_lengths:
+    - 1024
+    - 2048
+    - 4096
+    - 8192
+    - 16384
+    - 32768
+    - 65536
+    - 131072
+  auto_batch_size:
+    min_batch_size: 1
+    max_batch_size: 1024
+  queue_limits:
+    max_queue_requests: 40
+  behavior:
+    skip_existing: true
+    sleep_between_tests: 2
+    test_timeout: 3600
+    server_idle_timeout: 300
+    server_idle_check_interval: 2
+    server_idle_log_interval: 10
+  output:
+    result_base_path: ./result/benchmarks
+  profiler:
+    enable: false
+    use_http_api: true
+    save_traces: true
+  options:
+    print_requests: false
+    output_details: true
+gpu_ids: all
+shm_size: ''

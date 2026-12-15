@@ -1,0 +1,42 @@
+# Local deployment configuration and secrets
+config.local.yaml
+*.local.yaml
+.env
+.env.*
+*.pem
+*.key
+# Generated artifacts and measurements
+/data/
+/log/
+/logs/
+/result/
+/results/
+/tmp/
+/traces/
+/profiles/
+*.csv
+*.jsonl
+*.log
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.nsys-rep
+*.qdrep
+*.trace
+*.pt.trace.json
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.bundle
+# Interpreter and editor files
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+.idea/
+.vscode/
+*.trace.json
+*.trace.json.gz
+*.qdstrm
